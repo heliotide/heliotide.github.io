@@ -86,7 +86,7 @@ button,select,textarea{font:inherit;color:inherit}
 </nav>
 
 <style>
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+#songs{max-width:640px}
 .song{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
 .song .no{font:400 22px/1 "Archivo Black",sans-serif;color:var(--red)}
 .play{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
@@ -106,9 +106,9 @@ select{min-height:44px;font-size:16px;border-radius:8px;border:1px solid var(--l
 <section class="band" id="lyssna">
   <div class="wrap">
     <h2>Lyssningsdel: känn igen låten</h2>
-    <p class="lede">På provet ska du känna igen musikstilar och kända artister. Spela låten, välj genre och artist, och kolla svaret. Låtarna är lärarens låtlista från vecka 13.</p>
+    <p class="lede">På provet ska du känna igen musikstilar och kända artister. Spela låten, välj genre och artist, kolla svaret och gå vidare till nästa. Låtarna är lärarens låtlista från vecka 13.</p>
     <p class="tip" id="tipTxt"></p>
-    <div class="grid" id="songs"></div>
+    <div id="songs"></div>
   </div>
 </section>
 
@@ -127,11 +127,17 @@ select{min-height:44px;font-size:16px;border-radius:8px;border:1px solid var(--l
 .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
 .why{margin:12px 0 0;color:var(--mut)}
 .empty{color:var(--mut)}
+.pager{display:flex;align-items:center;gap:10px;max-width:860px;margin:0 0 14px}
+.pg{flex:1;text-align:center;color:var(--mut);font-weight:600;font-size:15px}
+.btn:disabled{opacity:.35;cursor:default}
+.prog{height:6px;background:var(--line);border-radius:3px;max-width:860px;margin:0 0 12px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red)}
+@media(max-width:480px){.pager .btn{padding:0 12px;font-size:15px}}
 </style>
 <section class="band" id="fakta">
   <div class="wrap">
     <h2>Faktafrågor</h2>
-    <p class="lede">Flervalsfrågor från ragtime till hiphop, i tidsordning. Du får en förklaring direkt när du svarat.</p>
+    <p class="lede">Flervalsfrågor från ragtime till hiphop, en i taget i tidsordning. Du får en förklaring direkt när du svarat.</p>
     <div class="bar">
       <button class="btn" id="bShuf">Blanda ordningen</button>
       <button class="btn" id="bWrong" aria-pressed="false">Öva bara på mina fel</button>
@@ -267,11 +273,12 @@ try{const v=JSON.parse(localStorage.getItem("musikprov8")||"null");if(v)st=Objec
 const save=()=>{try{localStorage.setItem("musikprov8",JSON.stringify(st))}catch(e){}};
 
 let embed=false;try{embed=window.top===window.self&&/^https?:$/.test(location.protocol)}catch(e){}
-$("#tipTxt").textContent=embed?"Blindtest: titeln är dold. Klicka på den svarta rutan för att spela, och kolla svaret för att se vilken låt det var.":"Tips för blindtest: be någon annan starta låten, eller titta bort från skärmen – YouTube visar låtens namn. Låten öppnas i en ny flik.";
+$("#tipTxt").textContent=embed?"Låtarna startar 1 minut in. Blindtest: titeln är dold. Klicka på den svarta rutan för att spela, och kolla svaret för att se vilken låt det var.":"Låtarna startar 1 minut in. Tips för blindtest: be någon annan starta låten, eller titta bort från skärmen – YouTube visar låtens namn. Låten öppnas i en ny flik.";
 
+let songOrder=shuf(S.map((_,i)=>i));
 const genres=[...new Set(S.map(s=>s.g))].sort((a,b)=>a.localeCompare(b,"sv"));
 const artists=S.map(s=>s.a).sort((a,b)=>a.localeCompare(b,"sv"));
-const yt=id=>"https://www.youtube.com/watch?v="+encodeURIComponent(id);
+const yt=id=>"https://www.youtube.com/watch?v="+encodeURIComponent(id)+"&t=60s";
 const opts=(list,sel)=>'<option value="">Välj…</option>'+list.map(x=>`<option${x===sel?" selected":""}>${esc(x)}</option>`).join("");
 
 function songResult(s,r){
@@ -279,47 +286,57 @@ function songResult(s,r){
   const g=r.g===s.g,a=r.a===s.a;
   return `<span class="${g&&a?"ok":"bad"}">${g?"✓":"✗"} Genre · ${a?"✓":"✗"} Artist</span><b>${esc(s.t)} – ${esc(s.a)} (${esc(s.y)})</b>${esc(s.g)}. ${esc(s.f)}`;
 }
+let spos=0;
 function renderSongs(){
-  $("#songs").innerHTML=S.map((s,i)=>{
+  const n=spos,i=songOrder[n],s=S[i];{
     const r=st.songs[i]||{};
-    const media=embed?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.id)}?rel=0&amp;playsinline=1" title="Låt ${i+1}" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>${r.done?"":`<div class="cover">▶ Låt ${i+1}<br>klicka för att spela – klicka igen för att pausa</div>`}</div>`
-      :`<a class="play" href="${yt(s.id)}" target="_blank" rel="noopener">▶ Spela låt ${i+1} på YouTube</a>${s.alt?`<span class="alt">Fungerar inte? <a href="${yt(s.alt)}" target="_blank" rel="noopener">Prova en annan version</a></span>`:""}`;
-    return `<article class="song" data-i="${i}"><span class="no">Låt ${i+1}</span>${media}
+    const media=embed?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.id)}?rel=0&amp;playsinline=1&amp;start=60" title="Låt ${n+1}" allow="autoplay; encrypted-media" allowfullscreen loading="lazy"></iframe>${r.done?"":`<div class="cover">▶ Låt ${n+1}<br>klicka för att spela – klicka igen för att pausa</div>`}</div>`
+      :`<a class="play" href="${yt(s.id)}" target="_blank" rel="noopener">▶ Spela låt ${n+1} på YouTube</a>${s.alt?`<span class="alt">Fungerar inte? <a href="${yt(s.alt)}" target="_blank" rel="noopener">Prova en annan version</a></span>`:""}`;
+    const card=`<article class="song" data-i="${i}"><span class="no">Låt ${n+1}</span>${media}
       <label class="sel">Genre<select data-k="g">${opts(genres,r.g)}</select></label>
       <label class="sel">Artist<select data-k="a">${opts(artists,r.a)}</select></label>
-      <button class="btn solid chk">Kolla svaret</button><div class="res" aria-live="polite">${songResult(s,r)}</div></article>`}).join("");
+      <button class="btn solid chk">Kolla svaret</button><div class="res" aria-live="polite">${songResult(s,r)}</div></article>`;$("#songs").innerHTML=pager(n,S.length,"snav","Låt")+card}
 }
 $("#songs").addEventListener("change",e=>{const c=e.target.closest(".song");if(!c||!e.target.dataset.k)return;const i=c.dataset.i;st.songs[i]=Object.assign(st.songs[i]||{},{[e.target.dataset.k]:e.target.value,done:false});save();c.querySelector(".res").innerHTML="";score()});
-$("#songs").addEventListener("click",e=>{if(!e.target.classList.contains("chk"))return;const c=e.target.closest(".song"),i=c.dataset.i,r=st.songs[i]||{};
+$("#songs").addEventListener("click",e=>{const nv=e.target.closest("[data-snav]");if(nv){spos=Math.max(0,Math.min(S.length-1,spos+ +nv.dataset.snav));keep(renderSongs);return}
+  if(!e.target.classList.contains("chk"))return;const c=e.target.closest(".song"),i=c.dataset.i,r=st.songs[i]||{};
   if(!r.g||!r.a){c.querySelector(".res").innerHTML='<span class="bad">Välj både genre och artist först.</span>';return}
   r.done=true;st.songs[i]=r;save();c.querySelector(".res").innerHTML=songResult(S[i],r);const cv=c.querySelector(".cover");if(cv)cv.remove();score()});
 
 let order=Q.map((_,i)=>i),onlyWrong=false,wrongSet=new Set();const optOrder={};
+let pos=-1;
+const mcList=()=>order.filter(i=>!onlyWrong||wrongSet.has(i));
+const pager=(p,n,k,w="Fråga")=>`<div class="prog"><i style="width:${((p+1)/n*100).toFixed(1)}%"></i></div><div class="pager"><button class="btn" data-${k}="-1"${p===0?" disabled":""}>← Föregående</button><span class="pg">${w} ${p+1} av ${n}</span><button class="btn solid" data-${k}="1"${p===n-1?" disabled":""}>Nästa →</button></div>`;
 function renderMc(){
-  const list=order.filter(i=>!onlyWrong||wrongSet.has(i));
+  const list=mcList();
   if(!list.length){$("#mc").innerHTML=`<p class="empty">${onlyWrong?"Inga fel att öva på – snyggt! Stäng av filtret för att se alla frågor.":""}</p>`;return}
-  $("#mc").innerHTML=list.map((i,n)=>{
-    const [era,q,a,x]=Q[i];optOrder[i]=optOrder[i]||shuf(a);const ch=st.mc[i];
-    const b=optOrder[i].map(o=>{let c="opt";if(ch!==undefined){if(o===a[0])c+=" right";else if(o===ch)c+=" wrong"}return `<button class="${c}" data-q="${i}" data-o="${esc(o)}"${ch!==undefined?" disabled":""}>${esc(o)}</button>`}).join("");
-    const why=ch!==undefined?`<p class="why"><strong class="${ch===a[0]?"ok":"bad"}">${ch===a[0]?"Rätt!":"Inte riktigt."}</strong> ${esc(x)}</p>`:"";
-    return `<div class="q"><span class="era">${n+1}. ${esc(era)}</span><h3>${esc(q)}</h3><div class="opts">${b}</div>${why}</div>`}).join("");
+  if(pos<0){pos=list.findIndex(i=>st.mc[i]===undefined);if(pos<0)pos=0}
+  pos=Math.max(0,Math.min(pos,list.length-1));
+  const i=list[pos],[era,q,a,x]=Q[i];optOrder[i]=optOrder[i]||shuf(a);const ch=st.mc[i];
+  const b=optOrder[i].map(o=>{let c="opt";if(ch!==undefined){if(o===a[0])c+=" right";else if(o===ch)c+=" wrong"}return `<button class="${c}" data-q="${i}" data-o="${esc(o)}"${ch!==undefined?" disabled":""}>${esc(o)}</button>`}).join("");
+  const why=ch!==undefined?`<p class="why"><strong class="${ch===a[0]?"ok":"bad"}">${ch===a[0]?"Rätt!":"Inte riktigt."}</strong> ${esc(x)}</p>`:"";
+  $("#mc").innerHTML=pager(pos,list.length,"nav")+`<div class="q"><span class="era">${esc(era)}</span><h3>${esc(q)}</h3><div class="opts">${b}</div>${why}</div>`;
 }
-$("#mc").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;st.mc[b.dataset.q]=b.dataset.o;save();
-  const y=window.scrollY;renderMc();window.scrollTo(0,y);score()});
-$("#bShuf").onclick=()=>{order=shuf(order);renderMc()};
+const keep=f=>{const y=window.scrollY;f();window.scrollTo(0,y)};
+$("#mc").addEventListener("click",e=>{const n=e.target.closest("[data-nav]");if(n){pos+=+n.dataset.nav;keep(renderMc);return}
+  const b=e.target.closest(".opt");if(!b||b.disabled)return;st.mc[b.dataset.q]=b.dataset.o;save();keep(renderMc);score()});
+$("#bShuf").onclick=()=>{order=shuf(order);pos=0;renderMc()};
 $("#bWrong").onclick=e=>{onlyWrong=!onlyWrong;e.currentTarget.setAttribute("aria-pressed",onlyWrong);
-  if(onlyWrong){wrongSet=new Set(Q.map((q,i)=>i).filter(i=>st.mc[i]!==undefined&&st.mc[i]!==Q[i][2][0]));wrongSet.forEach(i=>delete st.mc[i]);save()}renderMc();score()};
-$("#bReset").onclick=()=>{st.mc={};st.songs={};st.open={};save();onlyWrong=false;$("#bWrong").setAttribute("aria-pressed","false");order=Q.map((_,i)=>i);renderSongs();renderMc();renderOpen();score()};
+  if(onlyWrong){wrongSet=new Set(Q.map((q,i)=>i).filter(i=>st.mc[i]!==undefined&&st.mc[i]!==Q[i][2][0]));wrongSet.forEach(i=>delete st.mc[i]);save()}pos=0;renderMc();score()};
+$("#bReset").onclick=()=>{st.mc={};st.songs={};st.open={};save();onlyWrong=false;$("#bWrong").setAttribute("aria-pressed","false");order=Q.map((_,i)=>i);songOrder=shuf(S.map((_,i)=>i));spos=0;pos=0;opos=0;renderSongs();renderMc();renderOpen();score()};
 
 function grade(i){const t=(st.open[i]||"").toLowerCase();const ks=O[i][1];const hit=ks.filter(g=>g.some(k=>t.includes(k))).length;return[hit,ks.length]}
+let opos=0;
 function renderOpen(){
-  $("#open").innerHTML=O.map((o,i)=>`<div class="oq" data-i="${i}"><h3>${i+1}. ${esc(o[0])}</h3><textarea aria-label="Ditt svar på fråga ${i+1}" placeholder="Skriv ditt svar här…"></textarea><button class="btn solid">Rätta</button><div class="out" aria-live="polite"></div></div>`).join("");
-  document.querySelectorAll(".oq").forEach(d=>{const i=d.dataset.i;d.querySelector("textarea").value=st.open[i]||"";if(st["og"+i])showModel(d,i)});
+  const i=opos,o=O[i];
+  $("#open").innerHTML=pager(i,O.length,"onav")+`<div class="oq" data-i="${i}"><h3>${esc(o[0])}</h3><textarea aria-label="Ditt svar på fråga ${i+1}" placeholder="Skriv ditt svar här…"></textarea><button class="btn solid">Rätta</button><div class="out" aria-live="polite"></div></div>`;
+  const d=$(".oq");d.querySelector("textarea").value=st.open[i]||"";if(st["og"+i])showModel(d,i);
 }
 function showModel(d,i){const[h,n]=grade(i);const cls=h===n?"ok":h>=n/2?"":"bad";
   d.querySelector(".out").innerHTML=`<div class="model"><strong class="${cls}">Du fick med ${h} av ${n} viktiga delar.</strong><p><strong>Exempelsvar:</strong> ${esc(O[i][2])}</p></div>`}
 $("#open").addEventListener("input",e=>{const d=e.target.closest(".oq");if(d){st.open[d.dataset.i]=e.target.value;save()}});
-$("#open").addEventListener("click",e=>{if(!e.target.classList.contains("btn"))return;const d=e.target.closest(".oq"),i=d.dataset.i;st["og"+i]=1;save();showModel(d,i);score()});
+$("#open").addEventListener("click",e=>{const n=e.target.closest("[data-onav]");if(n){opos=Math.max(0,Math.min(O.length-1,opos+ +n.dataset.onav));keep(renderOpen);return}
+  if(!e.target.classList.contains("btn"))return;const d=e.target.closest(".oq"),i=d.dataset.i;st["og"+i]=1;save();showModel(d,i);score()});
 
 $("#tl").innerHTML=TL.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
 
