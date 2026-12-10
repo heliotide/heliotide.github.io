@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blandband inför musikprovet</title>
+<meta name="claude:search" content="Övningssida inför ett musikprov i årskurs 8 om musikhistoria från ragtime och blues till grunge, svenska popundret och hiphop. En fråga i taget i slumpad ordning: lyssningsfrågor där man gissar genre och artist, flervalsfrågor med förklaringar och skrivfrågor som rättas mot nyckelord, plus en tidslinje. Smal röd rubrik med en liten kassett vars spolar fylls när man svarar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Black&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* VOICE: peppig studiekompis, tydlig och snabb – inte barnslig
+   IDEA: ett egeninspelat blandband – en låt/fråga i taget, i blandad ordning
+   PICTURE: liten kassett i rubriken vars tejp spolas över när man svarar; själva frågekortet är huvudsaken
+   COLOUR and TYPE: kassettrött, svart plast, gul etikett; Archivo Black + Archivo, Permanent Marker för handskrivet
+   LAYOUT: smal röd rubrikrad, verktygsrad, ett frågekort centrerat, tidslinje som egen vy */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#131211);--ink:light-dark(#151413,#f2efe9);--mut:light-dark(#5d5952,#aaa59c);--red:light-dark(#e2392c,#c92f23);--yel:#ffd23f;--card:light-dark(#fff,#1d1c1a);--line:light-dark(#e3dfd7,#34312d);--ok:light-dark(#127a3e,#5fd38e);--bad:light-dark(#c2261b,#ff7b70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button,select,textarea{font:inherit;color:inherit}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;cursor:pointer;font-weight:600;white-space:nowrap}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+.btn:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.opt:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--red);color:#fff;padding:10px max(4vw,16px)}
+.top .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.top h1{font-size:clamp(20px,2.6vw,28px);flex:1 1 260px}
+.top h1 small{display:block;font:600 14px/1.3 Archivo,sans-serif;opacity:.9;margin-top:2px}
+.stats{display:flex;gap:18px;font-size:13px;line-height:1.2}
+.stats b{display:block;font:400 20px/1 "Archivo Black",sans-serif}
+.mini{height:58px;width:auto;flex:none}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:520px){.mini{display:none}.stats{gap:14px}}
+</style>
+<header class="top">
+  <div class="in">
+    <h1>Blandband inför musikprovet<small>Musik åk 8 · provet vecka 14</small></h1>
+    <div class="stats">
+      <div><b id="sSongs">0/15</b>låtar rätt</div>
+      <div><b id="sMc">0/48</b>fakta rätt</div>
+      <div><b id="sOpen">0/10</b>skriv gjorda</div>
+    </div>
+    <svg class="mini" viewBox="0 0 400 260" role="img" aria-label="Kassett som visar hur mycket du har övat">
+      <rect x="8" y="8" width="384" height="244" rx="20" fill="#151413"/>
+      <rect x="36" y="28" width="328" height="132" rx="10" fill="#fbfaf7"/>
+      <rect x="36" y="28" width="328" height="30" rx="10" fill="#ffd23f"/><rect x="36" y="48" width="328" height="10" fill="#ffd23f"/>
+      <text id="tapeTxt" x="200" y="82" text-anchor="middle" font-family="Permanent Marker,cursive" font-size="22" fill="#e2392c">0 %</text>
+      <rect x="104" y="92" width="192" height="56" rx="28" fill="#2b2724"/>
+      <circle id="reelL" cx="150" cy="120" r="24" fill="#6b4630"/><circle id="reelR" cx="250" cy="120" r="12" fill="#6b4630"/>
+      <g class="spin"><circle cx="150" cy="120" r="11" fill="#fbfaf7"/><path d="M150 111v18M141 120h18" stroke="#151413" stroke-width="3"/></g>
+      <g class="spin"><circle cx="250" cy="120" r="11" fill="#fbfaf7"/><path d="M250 111v18M241 120h18" stroke="#151413" stroke-width="3"/></g>
+      <path d="M92 252 112 196h176l20 56Z" fill="#262321"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.tools{display:flex;gap:8px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);overflow-x:auto;justify-content:safe center}
+.tools .btn{flex:none;font-size:15px;padding:0 14px;border-width:1.5px}
+.tools .btn[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#151413}
+.sep{flex:none;width:1px;background:var(--line);margin:4px 4px}
+</style>
+<nav class="tools" aria-label="Verktyg">
+  <button class="btn" data-type="all" aria-pressed="true">Alla</button>
+  <button class="btn" data-type="s" aria-pressed="false">Lyssna</button>
+  <button class="btn" data-type="m" aria-pressed="false">Fakta</button>
+  <button class="btn" data-type="o" aria-pressed="false">Skriv</button>
+  <span class="sep"></span>
+  <button class="btn" id="bWrong" aria-pressed="false">Öva på mina fel</button>
+  <button class="btn" id="bShuf">Blanda igen</button>
+  <button class="btn" id="bReset">Börja om</button>
+  <button class="btn" id="bTl" aria-pressed="false">Tidslinje</button>
+</nav>
+
+<style>
+main{padding:clamp(18px,3vw,36px) max(4vw,16px) 56px}
+#deck{max-width:760px;margin:0 auto}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:0 0 14px}
+.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:12px}
+.kind{font-size:14px;font-weight:700;color:var(--red)}
+.card h3{font-size:clamp(19px,2.4vw,22px);line-height:1.3;margin:0}
+.pager{display:flex;align-items:center;gap:10px;margin-top:14px}
+.pg{flex:1;text-align:center;color:var(--mut);font-weight:600;font-size:15px}
+.empty{color:var(--mut);text-align:center;padding:40px 0}
+.play{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:12px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.play:hover{background:var(--red);color:#fff}
+.alt{font-size:13px;color:var(--mut)}.alt a{color:inherit}
+.vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.cover{position:absolute;inset:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;pointer-events:none;font-weight:600;text-align:center;padding:12px;font-size:18px}
+.sels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.sels{grid-template-columns:1fr}}
+label.sel{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+select{min-height:44px;font-size:16px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;color:var(--ink)}
+select.right{border-color:var(--ok)}select.wrong{border-color:var(--bad)}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:520px){.ans{grid-template-columns:1fr}}
+.ans div{border-radius:12px;padding:12px 14px;background:color-mix(in srgb,currentColor 10%,transparent)}
+.ans span{display:block;font-size:13px;font-weight:600}
+.ans b{display:block;font:400 21px/1.2 "Archivo Black",sans-serif}
+.ans small{display:block;font-size:14px;margin-top:4px}
+.fact{margin:0;color:var(--mut)}.fact b{color:var(--ink)}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:46px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.why{margin:0;color:var(--mut)}
+textarea{width:100%;min-height:130px;font-size:16px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.model{padding:12px 14px;border-radius:10px;background:light-dark(#f4f1ea,#24221f)}
+.model p{margin:6px 0 0}
+.tip{font-size:14px;color:var(--mut);margin:0}
+.act{align-self:flex-start}
+</style>
+<main>
+  <div id="deck"></div>
+
+<style>
+#tlv{max-width:1000px;margin:0 auto}
+#tlv h2{font-size:clamp(26px,3.6vw,36px);margin-bottom:6px}
+#tlv>p{color:var(--mut);margin:0 0 16px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--red)}
+td:first-child{white-space:nowrap;font-weight:600}
+.note{font-size:14px;color:var(--mut);margin-top:20px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--red);font-weight:600}}
+</style>
+  <section id="tlv" hidden>
+    <h2>Tidslinje att plugga på</h2>
+    <p>Hela kursen på en sida: genre, när, hur det låter och vem du ska kunna.</p>
+    <table class="stack"><thead><tr><th>Tid</th><th>Genre</th><th>Hur låter det?</th><th>Kunna</th></tr></thead><tbody id="tlb"></tbody></table>
+    <p class="note">Veckorna 11–13 bygger på lärarens texter. Frågorna om de tidigare veckorna bygger på låtlistan och allmän musikhistoria, eftersom de texterna inte fanns med – stäm av mot dina anteckningar.</p>
+  </section>
+</main>
+
+<script>
+{
+const S=[
+ {t:"The Entertainer",a:"Scott Joplin",g:"Ragtime",y:"1902",id:"jmp0tHPcbVw",f:"Pianomusik med hackig (synkoperad) melodi i höger hand och jämn um-pa-bas i vänster."},
+ {t:"Work Song",a:"Traditionell (okänd)",g:"Arbetssång",y:"1800-tal",id:"kTYSY8_jFm8",f:"Sjöngs av slavar och fångar under hårt arbete. Fråga–svar (call and response) och takten följer arbetet."},
+ {t:"Cross Road Blues",a:"Robert Johnson",g:"Blues",y:"1936",id:"Yd60nI4sa9A",alt:"Kxi4XkIVWLQ",f:"Deltablues: en sångare och akustisk gitarr. Myten säger att han sålde sin själ vid ett vägskäl."},
+ {t:"Sing, Sing, Sing",a:"Benny Goodman",g:"Swing",y:"1937",id:"r2S1I_ien6A",f:"Storbandsjazz med mäktiga blåsare och drivande trummor (Gene Krupa). Goodman kallades King of Swing."},
+ {t:"When the Saints Go Marching In",a:"Louis Armstrong",g:"Jazz (New Orleans)",y:"1938",id:"17nXsv7o64k",f:"Trumpet, raspig sång och improvisation – jazz från New Orleans."},
+ {t:"Hound Dog",a:"Elvis Presley",g:"Rock'n'roll",y:"1956",id:"lzQ8GDBA8Is",alt:"-eHJ12Vhpyc",f:"Rhythm and blues möter country. Elvis höftrörelser chockade vuxna."},
+ {t:"(I Can't Get No) Satisfaction",a:"The Rolling Stones",g:"60-talsrock",y:"1965",id:"ggSswQx7Enk",f:"Ett av rockens mest kända gitarriff, spelat med fuzz-pedal. Råare och mer blues än Beatles."},
+ {t:"Ticket to Ride",a:"The Beatles",g:"60-talspop",y:"1965",id:"hJBesRuthzY",alt:"SyNt5zm3U_M",f:"Fyra killar från Liverpool: två gitarrer, bas, trummor och stämsång."},
+ {t:"Piece of My Heart",a:"Janis Joplin",g:"Hippierock / bluesrock",y:"1968",id:"7uG2gYE5KOs",f:"Rå, skrikig bluesröst. Janis var en av hippietidens stjärnor och spelade på Woodstock 1969."},
+ {t:"Stayin' Alive",a:"Bee Gees",g:"Disco",y:"1977",id:"I_izvAbhExY",f:"Jämn bastrumma på varje slag, dansant tempo och falsettsång. Från filmen Saturday Night Fever."},
+ {t:"Staten och kapitalet",a:"Ebba Grön",g:"Punk",y:"1981",id:"Jy2Ce1Wpl-4",f:"Snabbt, enkelt och argt. Samhällskritisk text, ursprungligen skriven av Blå Tåget."},
+ {t:"The Final Countdown",a:"Europe",g:"Hårdrock (80-tal)",y:"1986",id:"cZid3J36wH8",alt:"9jK-NcRmVcw",f:"Elgitarr, bas och trummor – men den kända slingan spelas på synth/keyboard."},
+ {t:"Smells Like Teen Spirit",a:"Nirvana",g:"Grunge",y:"1991",id:"69Wqhhun5_o",alt:"hTWKbfoikeg",f:"Tyst vers, exploderande refräng med distade gitarrer. Grunge från Seattle."},
+ {t:"...Baby One More Time",a:"Britney Spears",g:"Pop (svenska popundret)",y:"1998",id:"kAJz7c97Cyo",f:"Skriven av Max Martin och inspelad i Cheironstudion i Stockholm."},
+ {t:"The Next Episode",a:"Dr. Dre & Snoop Dogg",g:"Hiphop",y:"1999",id:"A8V0-gLxeB0",alt:"QZXc39hT8t4",f:"Rap över ett beat byggt på en sampling från en 60-talslåt."}
+];
+const Q=[
+ ["Ragtime","Vilket instrument spelar huvudrollen i ragtime?",["Piano","Trumpet","Elgitarr","Synthesizer"],"Ragtime är pianomusik: hackig melodi i höger hand, jämn bas i vänster."],
+ ["Ragtime","Vem skrev The Entertainer och kallas ragtimens kung?",["Scott Joplin","Louis Armstrong","Benny Goodman","Robert Johnson"],"Scott Joplin skrev The Entertainer 1902."],
+ ["Arbetssång","Vad är typiskt för en arbetssång (work song)?",["En försångare sjunger och gruppen svarar, i takt med arbetet","Långa gitarrsolon","Elektroniska trummor","Rap över samplingar"],"Fråga–svar (call and response) höll ihop gruppen och gjorde det tunga arbetet lättare."],
+ ["Arbetssång","Vilka sjöng arbetssångerna?",["Slavar och fångar som arbetade hårt, t.ex. på plantager","Kungar och drottningar","Discodansare","Studenter i Stockholm"],"Arbetssångerna är en av rötterna till blues och jazz."],
+ ["Blues","Vilken musikstil är Robert Johnson en legend inom?",["Blues","Swing","Disco","Punk"],"Robert Johnson spelade deltablues på 1930-talet."],
+ ["Blues","Vad handlar myten kring Cross Road Blues om?",["Att Robert Johnson sålde sin själ vid ett vägskäl för att bli en mästerlig gitarrist","Att han vann en talangtävling","Att han startade ett storband","Att han uppfann elgitarren"],"Cross road = vägskäl. Myten gjorde honom till en legend."],
+ ["Blues","Hur brukar man beskriva känslan i blues?",["Sorgsen och melankolisk, om livets svårigheter","Glad dansmusik för diskotek","Arg samhällskritik på tre ackord","Elektronisk och konstgjord"],"Blues betyder ungefär nedstämdhet – texterna handlar ofta om sorg och motgångar."],
+ ["Swing","Sing, Sing, Sing är ett typiskt exempel på…",["Swing (storbandsjazz)","Ragtime","Rock'n'roll","Grunge"],"Benny Goodman, King of Swing, och hans storband på 1930-talet."],
+ ["Swing","Vad är ett storband?",["En stor jazzorkester med trumpeter, tromboner, saxofoner och komp","Ett rockband med fyra medlemmar","En kör","En grupp DJ:s"],"Storbanden spelade dansmusik – swing – på 1930- och 40-talet."],
+ ["Jazz","Vilket instrument är Louis Armstrong mest känd för?",["Trumpet","Piano","Elgitarr","Trummor"],"Louis Armstrong var trumpetare – och känd för sin raspiga sångröst."],
+ ["Jazz","Vilken stad kallas jazzens födelseplats?",["New Orleans","Seattle","Liverpool","Compton"],"Jazzen växte fram i New Orleans i början av 1900-talet."],
+ ["Jazz","Vad betyder improvisation?",["Att hitta på musiken medan man spelar","Att spela exakt efter noter","Att sampla andra låtar","Att mima till inspelad musik"],"Improvisation är jazzens kärna."],
+ ["Rock'n'roll","Vem kallades The King of Rock'n'roll?",["Elvis Presley","Paul McCartney","Kurt Cobain","Dr. Dre"],"Elvis slog igenom 1956, bland annat med Hound Dog."],
+ ["Rock'n'roll","Vilka stilar möttes när rock'n'roll uppstod på 1950-talet?",["Rhythm and blues och country","Disco och punk","Klassisk musik och synth","Hiphop och grunge"],"Svart rhythm and blues blandades med vit country."],
+ ["Rock'n'roll","Hound Dog spelades först in av en annan artist. Vem?",["Big Mama Thornton","Janis Joplin","Madonna","Louis Armstrong"],"Big Mama Thornton spelade in den 1952, Elvis gjorde den till en världshit 1956."],
+ ["60-tal","Vilken stad kom The Beatles från?",["Liverpool","London","Stockholm","Seattle"],"Beatles kom från Liverpool i England."],
+ ["60-tal","Hur skilde sig The Rolling Stones från Beatles?",["Råare, mer bluesbaserat och med en bad boy-image","Mer elektroniskt","De spelade klassisk musik","De hade ingen gitarr"],"Stones byggde på blues och odlade en farligare image."],
+ ["60-tal","Vad handlar Satisfaction om?",["Frustration – att aldrig bli nöjd, trots reklam och konsumtion","En glad kärlekshistoria","Att dansa på disco","Livet i Seattle"],"Låten var en kritik mot konsumtionssamhället."],
+ ["60-tal","Janis Joplin förknippas med…",["Hippierörelsen och Woodstockfestivalen 1969","Discon","Punkvågen","Svenska popundret"],"Janis hade en rå bluesröst och var en av hippietidens största stjärnor."],
+ ["Disco","Vilket årtionde och vilken genre hör Stayin' Alive till?",["1970-talet, disco","1950-talet, rock'n'roll","1990-talet, grunge","1980-talet, hårdrock"],"Bee Gees 1977, från filmen Saturday Night Fever."],
+ ["Disco","Vad kännetecknar disco?",["Bastrumma på varje taktslag och dansvänligt tempo","Distade gitarrer och skrik","Rap över samplingar","Bara piano"],"Den jämna bastrumman kallas four on the floor."],
+ ["Disco","Bee Gees sjunger ofta i…",["Falsett (ljus huvudröst)","Growl","Rap","Jojk"],"Falsettsången är Bee Gees signum."],
+ ["Punk","Vad var punken en reaktion mot?",["Proffsig, krånglig och kommersiell rock – punken sa att vem som helst kan spela","Hiphopen","Synthmusiken","Jazzen"],"Punk: tre ackord, snabbt, enkelt och argt."],
+ ["Punk","Vad handlar Ebba Gröns Staten och kapitalet om?",["Kritik mot makthavare, staten och kapitalismen","Kärlek på stranden","Att dansa på disco","Att bli rik och berömd"],"Låten är samhällskritisk – typiskt för punken."],
+ ["Punk","Vem var sångare i Ebba Grön?",["Joakim Thåström","Joey Tempest","Max Martin","Denniz Pop"],"Thåström blev en av Sveriges största rockartister."],
+ ["80-tal","Vilket tyskt band gjorde helt elektronisk musik redan på 1970-talet?",["Kraftwerk","Europe","Eurythmics","Depeche Mode"],"Kraftwerk (t.ex. Das Model) inspirerade många 80-talsartister."],
+ ["80-tal","Vilka instrument präglar 80-talets popmusik?",["Synthesizer och trummaskin","Banjo och fiol","Dragspel och tuba","Bara akustisk gitarr"],"Elektroniska instrument ersatte vanliga – därför låter 80-talspop ofta konstgjord."],
+ ["80-tal","Vem gjorde 80-talshiten Sweet Dreams (Are Made of This)?",["Eurythmics","Nirvana","Elvis Presley","Benny Goodman"],"Eurythmics nämns tillsammans med Depeche Mode, Madonna och Prince."],
+ ["80-tal","Varför kallas hårdrock för synthmusikens motsats?",["Alla instrument i ett rockband är riktiga instrument","Hårdrock har ingen sång","Hårdrock spelas bara på piano","Hårdrock gjordes bara i Tyskland"],"Elgitarr, elbas, trummor och sång – inga datorer."],
+ ["80-tal","Vad är speciellt med Europes The Final Countdown?",["Den kända slingan spelas på synth/keyboard – tekniken läckte in i hårdrocken","Det finns ingen trummis","Den är rappad","Den saknar sång"],"Rockuppsättning plus keyboard. Frisyrerna + synthslingan = 80-tal."],
+ ["Grunge","Vilken stad kommer grungen från?",["Seattle","New Orleans","Liverpool","Düsseldorf"],"Nirvana, Pearl Jam och Soundgarden kom från Seattle-området."],
+ ["Grunge","Vem var sångare i Nirvana?",["Kurt Cobain","Mick Jagger","Snoop Dogg","Joey Tempest"],"Smells Like Teen Spirit (1991) gjorde Nirvana världsberömda."],
+ ["Popundret","Vad var Cheiron?",["En inspelningsstudio och ett producentkollektiv på Kungsholmen i Stockholm","Ett amerikanskt skivbolag","Ett svenskt punkband","En funktion i Spotify"],"Cheiron fanns 1992–2000."],
+ ["Popundret","Vem startade Cheiron 1992 tillsammans med Douglas Carr och Tom Talomaa?",["Denniz Pop","Max Martin","Björn Ulvaeus","Thåström"],"Max Martin kom med 1993. Denniz Pop dog 1998."],
+ ["Popundret","Vilken låt gav Ace of Base en USA-etta och gjorde Cheiron känd?",["The Sign","...Baby One More Time","Sweet Dreams","The Final Countdown"],"Efter The Sign jobbade Cheiron med Backstreet Boys, Celine Dion, Britney Spears och Tina Turner."],
+ ["Popundret","Vem skrev ...Baby One More Time?",["Max Martin","Dr. Dre","Kurt Cobain","Benny Goodman"],"Britney slog igenom med låten som tonåring."],
+ ["Popundret","Vad är Max Martin känd för?",["Näst flest Billboard-ettor i världshistorien","Han har vunnit Melodifestivalen tio gånger","Han grundade Spotify","Han spelade i Nirvana"],"Ett tydligt kvitto på hur stort det svenska popundret är."],
+ ["Hiphop","När har hiphopen sitt ursprung?",["Sent 1970-tal","1920-talet","1950-talet","2010-talet"],"Hiphopen startade i slutet av 70-talet och blev en av världens största stilar på 90-talet."],
+ ["Hiphop","Vilket är INTE ett av hiphopens fyra element?",["Synthpop","DJ:ing","Breaking","Graffiti"],"De fyra elementen: DJ:ing, MC:ing, breaking och graffiti."],
+ ["Hiphop","Vad betyder MC:ing?",["Att rappa text i takt (puls) med musiken","Att spraymåla","Att dansa","Att scratcha skivor"],"DJ:n gör beats och scratchar, MC:n rappar."],
+ ["Hiphop","Vad är en sampling?",["En bit av en befintlig låt som klipps ut och används i en ny låt","En sångteknik","En sorts dans","Att spela live utan förstärkare"],"Exempel: Eminem – My Name Is och Dr. Dre – The Next Episode."],
+ ["Hiphop","Vilket område i Los Angeles nämns i texten om 90-talets samhällskritiska hiphop?",["Compton","Kungsholmen","Liverpool","Seattle"],"Därifrån kom N.W.A."],
+ ["Hiphop","Vad rappade N.W.A om i sin mest omdiskuterade låt?",["Att svarta blev orättvist behandlade av polisen","Kärlek","Fester på stranden","Snabba bilar"],"Ett exempel på samhällskritisk hiphop."],
+ ["Hiphop","Vilka artister nämns som 90-talets stora hiphopnamn?",["Tupac, Dr. Dre och Snoop Dogg","Elvis, Beatles och Stones","Kraftwerk, Eurythmics och Prince","Ace of Base, Backstreet Boys och Britney"],"De gjorde hiphopen till världsmusik."],
+ ["Hiphop","Vad var hiphopens ursprungliga syfte?",["Att motverka våld, droger och rasism","Att sälja så många skivor som möjligt","Att göra discomusik","Att protestera mot synthar"],"Men stilen har också kritiserats för att romantisera våld, kriminalitet och droger."],
+ ["Teknik","Hur lång musik rymde de första grammofonskivorna?",["Cirka 3 minuter","Cirka 30 minuter","En timme","Obegränsat"],"Därför är många låtar fortfarande runt 3 minuter. LP och CD gav plats för hela album."],
+ ["Teknik","Vad var ett blandband?",["En kassett där man spelade in sin egen samling låtar","Ett band med medlemmar från olika länder","En sorts gitarrsträng","Ett samlingsalbum från skivbolaget"],"Kassetterna på 70-talet – dagens motsvarighet är spellistor på Spotify."],
+ ["Teknik","Hur har internet och datorer förändrat musikbranschen?",["Nästan vem som helst kan skapa, spela in och sprida musik själv","Bara skivbolag får släppa musik","Musik säljs bara på CD","Låtar måste vara exakt 3 minuter"],"Musiker, producent och konsument är inte längre skilda roller – t.ex. Soundtrap, YouTube och SoundCloud."]
+];
+const O=[
+ ["Nämn hiphopens fyra element och förklara kort vad de är.",[["dj"],["mc","rapp"],["break","dans"],["graff","spray"]],"DJ:ing – skapa beats och scratcha. MC:ing – rappa text i puls med musiken. Breaking – dansstilen inom hiphop. Graffiti – spraymålning på offentliga ytor. Hiphop är alltså en hel kultur, inte bara musik."],
+ ["Förklara vad en sampling är och ge ett exempel.",[["klipp","lån","bit","del","snor","befintlig","gammal"],["eminem","dre","next episode","my name"]],"En sampling är en bit av en befintlig låt – ett beat, en melodi eller ett ljud – som klipps ut och läggs under en ny låt, och sedan rappar man över. Exempel: Dr. Dre – The Next Episode och Eminem – My Name Is."],
+ ["Varför låter mycket 80-talspop konstgjord? Nämn instrument och artister.",[["synt","synth"],["trummaskin","elektron"],["kraftwerk","eurythmics","depeche","madonna","prince"]],"Synthesizers och trummaskiner ersatte vanliga instrument, så ljudet blev elektroniskt. Kraftwerk hade redan på 70-talet gjort helt elektronisk musik och inspirerade t.ex. Depeche Mode, Eurythmics, Madonna och Prince."],
+ ["Jämför 80-talets synthpop med hårdrocken. Vad skiljer dem åt, och vad har de gemensamt?",[["synt","synth","keyboard","elektron"],["riktiga","gitarr","trummor","bas"],["europe","final countdown"]],"Synthpop bygger på elektroniska instrument, medan hårdrock använder riktiga instrument: elgitarr, elbas, trummor och sång. Men tekniken läckte in även i hårdrocken – Europes The Final Countdown har en synthslinga på keyboard."],
+ ["Berätta om det svenska popundret.",[["cheiron"],["max martin","denniz pop"],["ace of base","britney","backstreet","celine","tina turner"]],"Cheiron var en studio och ett producentkollektiv på Kungsholmen i Stockholm (1992–2000), startad av bland andra Denniz Pop. Max Martin kom med 1993. Efter Ace of Base – The Sign gjorde de hits åt Backstreet Boys, Britney Spears med flera. Max Martin har näst flest Billboard-ettor i historien."],
+ ["Hur har tekniken förändrat sättet vi lyssnar på och skapar musik?",[["grammofon","3 minuter","lp","cd","kassett","blandband"],["spotify","spellist","stream"],["dator","program","soundtrap","app","hemma","vardagsrum"],["youtube","soundcloud","instagram","sociala","internet"]],"Från 3-minuters grammofonskivor, via LP och CD (hela album) och kassetter (blandband) till spellistor på Spotify. Idag kan man spela in med proffsigt ljud hemma i billiga program som Soundtrap och sprida musiken själv på YouTube, SoundCloud och sociala medier. Lyssnaren bestämmer själv hur musiken konsumeras."],
+ ["Ebba Grön och N.W.A kommer från olika länder och genrer. Vad har deras låtar gemensamt?",[["samhällskrit","kritik","protest","arg"],["polis","stat","makt","orätt","kapital"]],"Båda är samhällskritiska. Ebba Grön (punk) kritiserar staten och kapitalet, N.W.A (hiphop) rappar om hur svarta behandlas orättvist av polisen. Musiken används för att protestera mot makthavare."],
+ ["Beskriv bluesen: var kommer den ifrån och hur låter den?",[["slav","afroamerik","svart","södra usa","mississippi","delta","arbetssång"],["sorg","melankol","ledsen","svår"],["gitarr","robert johnson"]],"Bluesen växte fram bland afroamerikaner i södra USA, med rötter i slavarnas arbetssånger. Den är ofta sorgsen och melankolisk och handlar om livets svårigheter. Klassisk deltablues: en sångare och en akustisk gitarr, som Robert Johnson."],
+ ["Hiphopen har både hyllats och kritiserats. Förklara varför.",[["våld","droger","rasism"],["romantiser","kriminal","kritis"],["samhäll","segreg","polis","compton"]],"Hiphopens ursprung var att motverka våld, droger och rasism, och den har gett röst åt unga i segregerade områden som Compton. Samtidigt har stilen kritiserats för att romantisera våld, kriminalitet och droger."],
+ ["Välj två genrer från olika årtionden och jämför dem: instrument, känsla och vad som hände i samhället.",[["ragtime","blues","swing","jazz","rock","disco","punk","synth","hårdrock","grunge","pop","hiphop"],["piano","gitarr","trumm","synth","trumpet","blås","bas","sång"],["känsla","glad","arg","sorg","dans","protest","samhäll"]],"Exempel: Disco (70-tal) är dansmusik med jämn bastrumma, stråkar och falsettsång – glad och glittrig. Punk (sent 70-tal/80-tal) är tvärtom: tre ackord, snabbt och argt, med samhällskritiska texter som Ebba Gröns Staten och kapitalet. Punken var en protest mot kommersiell och proffsig musik."]
+];
+const TL=[["1900-tal","Ragtime","Piano, hackig melodi och jämn bas","Scott Joplin"],["1800–1900","Arbetssång","Fråga–svar i takt med arbetet","Traditionell"],["1920–30","Blues","Sorgsen, sång och gitarr","Robert Johnson"],["1920–30","Jazz","Trumpet, improvisation, New Orleans","Louis Armstrong"],["1930–40","Swing","Storband, blås och drivande trummor","Benny Goodman"],["1950","Rock'n'roll","R&B + country, elgitarr","Elvis Presley"],["1960","Pop och rock","Gitarrband, stämsång, riff","Beatles, Rolling Stones, Janis Joplin"],["1970","Disco","Bastrumma på varje slag, falsett","Bee Gees"],["1970–80","Punk","Enkelt, snabbt, argt, samhällskritiskt","Ebba Grön"],["1980","Synthpop","Synth och trummaskin, konstgjort","Kraftwerk, Eurythmics, Depeche Mode, Madonna, Prince"],["1980","Hårdrock","Riktiga instrument + keyboard","Europe"],["1990","Grunge","Tyst vers, distad refräng, Seattle","Nirvana"],["1990","Hiphop","DJ, MC, breaking, graffiti, samplingar","N.W.A, Tupac, Dr. Dre, Snoop Dogg, Eminem"],["1990–2000","Svenska popundret","Cheiron, glansig pop","Max Martin, Ace of Base, Britney Spears"]];
+
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let st={songs:{},mc:{},open:{}};
+try{const v=JSON.parse(localStorage.getItem("musikprov8")||"null");if(v)st=Object.assign(st,v)}catch(e){}
+const save=()=>{try{localStorage.setItem("musikprov8",JSON.stringify(st))}catch(e){}};
+let embed=false;try{embed=window.top===window.self&&/^https?:$/.test(location.protocol)}catch(e){}
+
+const genres=[...new Set(S.map(s=>s.g))].sort((a,b)=>a.localeCompare(b,"sv"));
+const artists=S.map(s=>s.a).sort((a,b)=>a.localeCompare(b,"sv"));
+const yt=id=>"https://www.youtube.com/watch?v="+encodeURIComponent(id)+"&t=60s";
+const optsHtml=(list,sel)=>'<option value="">Välj…</option>'+list.map(x=>`<option${x===sel?" selected":""}>${esc(x)}</option>`).join("");
+const all=[...S.map((_,i)=>({k:"s",i})),...Q.map((_,i)=>({k:"m",i})),...O.map((_,i)=>({k:"o",i}))];
+let deck=shuf(all),type="all",onlyWrong=false,wrongSet=new Set(),pos=-1;const optOrder={};
+const done=it=>it.k==="s"?!!(st.songs[it.i]&&st.songs[it.i].done):it.k==="m"?st.mc[it.i]!==undefined:!!st["og"+it.i];
+const wrong=it=>it.k==="s"?(()=>{const r=st.songs[it.i];return r&&r.done&&(r.g!==S[it.i].g||r.a!==S[it.i].a)})():it.k==="m"?(st.mc[it.i]!==undefined&&st.mc[it.i]!==Q[it.i][2][0]):false;
+const list=()=>deck.filter(it=>(type==="all"||it.k===type)&&(!onlyWrong||wrongSet.has(it.k+it.i)));
+
+function songCard(i){
+  const s=S[i],r=st.songs[i]||{};
+  const media=embed?`<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(s.id)}?rel=0&amp;playsinline=1&amp;start=60" title="Lyssningsfråga" allow="autoplay; encrypted-media" allowfullscreen></iframe>${r.done?"":`<div class="cover">▶ Klicka för att spela<br>– klicka igen för att pausa</div>`}</div>`
+    :`<a class="play" href="${yt(s.id)}" target="_blank" rel="noopener">▶ Spela låten på YouTube</a>${s.alt?`<span class="alt">Fungerar inte? <a href="${yt(s.alt)}" target="_blank" rel="noopener">Prova en annan version</a></span>`:""}<p class="tip">Tips: be någon annan starta låten eller titta bort – YouTube visar låtens namn.</p>`;
+  const g=r.g===s.g,a=r.a===s.a;
+  const res=r.done?`<div class="ans"><div class="${g?"ok":"bad"}"><span>Genre ${g?"✓ rätt":"✗ fel"}</span><b>${esc(s.g)}</b>${g?"":`<small>Du valde: ${esc(r.g)}</small>`}</div><div class="${a?"ok":"bad"}"><span>Artist ${a?"✓ rätt":"✗ fel"}</span><b>${esc(s.a)}</b>${a?"":`<small>Du valde: ${esc(r.a)}</small>`}</div></div><p class="fact"><b>${esc(s.t)} (${esc(s.y)}).</b> ${esc(s.f)}</p>`:"";
+  const cls=ok=>r.done?(ok?' class="right"':' class="wrong"'):"";
+  return `<span class="kind">Lyssningsfråga · låten startar 1 minut in</span><h3>Vilken genre är det, och vem spelar?</h3>${media}
+    <div class="sels"><label class="sel">Genre<select data-s="${i}" data-f="g"${cls(g)}${r.done?" disabled":""}>${optsHtml(genres,r.g)}</select></label>
+    <label class="sel">Artist<select data-s="${i}" data-f="a"${cls(a)}${r.done?" disabled":""}>${optsHtml(artists,r.a)}</select></label></div>
+    ${r.done?"":`<button class="btn solid act" data-chk="${i}">Kolla svaret</button><div class="msg" aria-live="polite"></div>`}${res}`;
+}
+function mcCard(i){
+  const[era,q,a,x]=Q[i];optOrder[i]=optOrder[i]||shuf(a);const ch=st.mc[i];
+  const b=optOrder[i].map(o=>{let c="opt";if(ch!==undefined){if(o===a[0])c+=" right";else if(o===ch)c+=" wrong"}return `<button class="${c}" data-q="${i}" data-o="${esc(o)}"${ch!==undefined?" disabled":""}>${esc(o)}</button>`}).join("");
+  const why=ch!==undefined?`<p class="why"><strong class="${ch===a[0]?"ok":"bad"}">${ch===a[0]?"Rätt!":"Inte riktigt."}</strong> ${esc(x)}</p>`:"";
+  return `<span class="kind">Faktafråga · ${esc(era)}</span><h3>${esc(q)}</h3><div class="opts">${b}</div>${why}`;
+}
+function grade(i){const t=(st.open[i]||"").toLowerCase();const ks=O[i][1];return[ks.filter(g=>g.some(k=>t.includes(k))).length,ks.length]}
+function model(i){if(!st["og"+i])return"";const[h,n]=grade(i);const c=h===n?"ok":h>=n/2?"":"bad";
+  return `<div class="model"><strong class="${c}">Du fick med ${h} av ${n} viktiga delar.</strong><p><strong>Exempelsvar:</strong> ${esc(O[i][2])}</p></div>`}
+function openCard(i){
+  return `<span class="kind">Skrivfråga</span><h3>${esc(O[i][0])}</h3><textarea data-t="${i}" aria-label="Ditt svar" placeholder="Skriv ditt svar här…"></textarea><button class="btn solid act" data-grade="${i}">Rätta</button><div class="out" aria-live="polite">${model(i)}</div>`;
+}
+function render(){
+  const L=list();
+  if(!L.length){$("#deck").innerHTML=`<p class="empty">${onlyWrong?"Inga fel att öva på här – snyggt! Stäng av ”Öva på mina fel” för att se alla frågor.":"Inga frågor."}</p>`;return}
+  if(pos<0){pos=L.findIndex(it=>!done(it));if(pos<0)pos=0}
+  pos=Math.max(0,Math.min(pos,L.length-1));
+  const it=L[pos];
+  const body=it.k==="s"?songCard(it.i):it.k==="m"?mcCard(it.i):openCard(it.i);
+  $("#deck").innerHTML=`<div class="prog"><i style="width:${((pos+1)/L.length*100).toFixed(1)}%"></i></div><article class="card">${body}</article>
+    <div class="pager"><button class="btn" data-nav="-1"${pos===0?" disabled":""}>← Föregående</button><span class="pg">Fråga ${pos+1} av ${L.length}</span><button class="btn solid" data-nav="1"${pos===L.length-1?" disabled":""}>Nästa →</button></div>`;
+  const ta=$("#deck textarea");if(ta)ta.value=st.open[it.i]||"";
+}
+const keep=f=>{const y=window.scrollY;f();window.scrollTo(0,y)};
+
+$("#deck").addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t||t.disabled)return;const d=t.dataset;
+  if(d.nav){pos+=+d.nav;render();window.scrollTo(0,0);return}
+  if(d.q!==undefined){st.mc[d.q]=d.o;save();keep(render);score();return}
+  if(d.chk!==undefined){const r=st.songs[d.chk]||{};if(!r.g||!r.a){$("#deck .msg").innerHTML='<span class="bad">Välj både genre och artist först.</span>';return}
+    r.done=true;st.songs[d.chk]=r;save();keep(render);score();return}
+  if(d.grade!==undefined){st["og"+d.grade]=1;save();$("#deck .out").innerHTML=model(d.grade);score()}
+});
+$("#deck").addEventListener("change",e=>{const d=e.target.dataset;if(d.s===undefined)return;st.songs[d.s]=Object.assign(st.songs[d.s]||{},{[d.f]:e.target.value});save()});
+$("#deck").addEventListener("input",e=>{const d=e.target.dataset;if(d.t===undefined)return;st.open[d.t]=e.target.value;save()});
+
+document.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{type=b.dataset.type;document.querySelectorAll("[data-type]").forEach(x=>x.setAttribute("aria-pressed",x===b));pos=-1;showDeck();render()});
+$("#bWrong").onclick=e=>{onlyWrong=!onlyWrong;e.currentTarget.setAttribute("aria-pressed",onlyWrong);
+  if(onlyWrong){wrongSet=new Set(all.filter(wrong).map(it=>it.k+it.i));wrongSet.forEach(k=>{const i=+k.slice(1);if(k[0]==="m")delete st.mc[i];else delete st.songs[i]});save();score()}
+  pos=0;showDeck();render()};
+$("#bShuf").onclick=()=>{deck=shuf(all);pos=-1;showDeck();render()};
+$("#bReset").onclick=()=>{st={songs:{},mc:{},open:{}};save();onlyWrong=false;$("#bWrong").setAttribute("aria-pressed","false");deck=shuf(all);for(const k in optOrder)delete optOrder[k];pos=0;showDeck();render();score()};
+const showDeck=()=>{$("#tlv").hidden=true;$("#deck").hidden=false;$("#bTl").setAttribute("aria-pressed","false")};
+$("#bTl").onclick=e=>{const on=$("#tlv").hidden;$("#tlv").hidden=!on;$("#deck").hidden=on;e.currentTarget.setAttribute("aria-pressed",on)};
+
+$("#tlb").innerHTML=TL.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("");
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe($("#tlb"),{childList:true});
+for(const c of document.querySelectorAll('.stack td')){c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent}
+
+function score(){
+  const sOk=S.filter((s,i)=>{const r=st.songs[i];return r&&r.done&&r.g===s.g&&r.a===s.a}).length;
+  const ok=Q.filter((q,i)=>st.mc[i]===q[2][0]).length,od=O.filter((o,i)=>st["og"+i]).length;
+  $("#sSongs").textContent=sOk+"/"+S.length;$("#sMc").textContent=ok+"/"+Q.length;$("#sOpen").textContent=od+"/"+O.length;
+  const p=all.filter(done).length/all.length;
+  $("#tapeTxt").textContent=Math.round(p*100)+" %";
+  $("#reelL").setAttribute("r",(24-12*p).toFixed(1));$("#reelR").setAttribute("r",(12+12*p).toFixed(1));
+}
+render();score();
+}
+</script>
+</body>
+</html>
